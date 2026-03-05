@@ -1,0 +1,890 @@
+{
+  "info": {
+    "_postman_id": "c00c5132-d1e8-4b7a-b84e-ddf078e1a3a3",
+    "name": "Acceso Coworking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25189487"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "pm.environment.set(\"token_admin\", response.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@mail.com\",\r\n  \"password\": \"admin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login Operador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let response = pm.response.json();\r",
+                  "\r",
+                  "pm.environment.set(\"token_operador\", response.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kevin@gmail.com\",\r\n  \"password\": \"1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios (ADMIN)",
+      "item": [
+        {
+          "name": "GET Listar Operadores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/operadores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "operadores"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Crear Operador",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kevin@gmail.com\",\r\n  \"password\": \"1234\",\r\n  \"nombre\": \"Kevin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/operador",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "operador"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_admin}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sedes (ADMIN)",
+      "item": [
+        {
+          "name": "POST Crear Sede",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Sede 1\",\r\n  \"direccion\": \"direccion 1\",\r\n  \"capacidadMaxima\": 2,\r\n  \"costoPorHora\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sedes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Listar Sedes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sedes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Sede por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sedes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Actualizar Sede",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Sede 1\",\r\n  \"direccion\": \"direccion 1\",\r\n  \"capacidadMaxima\": 1,\r\n  \"costoPorHora\": 0.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sedes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Eliminar Sede",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sedes/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Asignar Operador a Sede",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usuarioId\": 3,\r\n  \"sedeId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/sedes/asignar-operador",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "sedes",
+                "asignar-operador"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_admin}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accesos (OPERADOR)",
+      "item": [
+        {
+          "name": "POST Registrar Ingreso",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"documentoPersona\": \"1\",\r\n  \"nombrePersona\": \"Kevin\",\r\n  \"emailPersona\": \"kevin@gmail.com\",\r\n  \"sedeId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accesos/ingreso",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "ingreso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Registrar Salida",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"documentoPersona\": \"1\",\r\n  \"sedeId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accesos/salida",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "salida"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Personas en Sede",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"documentoPersona\": \"1\",\r\n  \"sedeId\": 1\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/accesos/personas-en-sede",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "accesos",
+                "personas-en-sede"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_operador}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupones",
+      "item": [
+        {
+          "name": "POST Usar Cupón",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cupones/1/usar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cupones",
+                "1",
+                "usar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Cupones por Persona",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}else{\r",
+                  "    if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "}\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cupones/persona/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cupones",
+                "persona",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Indicadores",
+      "item": [
+        {
+          "name": "GET Top 3 Sedes por Facturación Semanal",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/top-sedes-facturacion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "top-sedes-facturacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Top 10 Personas con más Ingresos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}else{\r",
+                  "    if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "}\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/top-personas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "top-personas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Top 10 Personas con más Ingresos por Sede",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}else{\r",
+                  "    if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "    }\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/top-personas-sede/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "top-personas-sede",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Top 3 Operadores por Registros en la Semana",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/top-operadores-semana",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "top-operadores-semana"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Personas con Primer Ingreso hoy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_admin\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_admin\")\r",
+                  "    });\r",
+                  "}else{\r",
+                  "    if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "}\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/primer-ingreso",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "primer-ingreso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Ingresos Económicos del Operador por Periodo (hoy,semana,mes,anio)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.environment.get(\"token_operador\")) {\r",
+                  "    pm.request.headers.add({\r",
+                  "        key: \"Authorization\",\r",
+                  "        value: \"Bearer \" + pm.environment.get(\"token_operador\")\r",
+                  "    });\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/indicadores/ingresos-economicos?periodo=hoy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "indicadores",
+                "ingresos-economicos"
+              ],
+              "query": [
+                {
+                  "key": "periodo",
+                  "value": "hoy"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "token_admin",
+      "value": ""
+    },
+    {
+      "key": "token_operador",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
